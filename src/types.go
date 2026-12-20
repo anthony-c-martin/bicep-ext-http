@@ -14,8 +14,10 @@ const (
 	resourceTypeName = "HttpRequest"
 	typesFileName    = "types.json"
 	extensionName    = "Http"
-	extensionVersion = "0.0.1"
 )
+
+// extensionVersion is stamped at publish time via -ldflags "-X main.extensionVersion=<version>".
+var extensionVersion = "0.0.1-dev"
 
 // allScopes preserves the original behaviour where the resource is valid at any scope.
 const allScopes = types.AllExceptExtension | types.ScopeTypeExtension
