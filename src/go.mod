@@ -1,11 +1,11 @@
 module bicep_local_providers/http
 
-go 1.21.1
+go 1.23
 
 require (
 	github.com/Azure/bicep-types/src/bicep-types-go v0.0.0-20260705201505-07b8e7dcf482
 	google.golang.org/grpc v1.64.0
-	google.golang.org/protobuf v1.33.0
+	google.golang.org/protobuf v1.36.12
 	software.sslmate.com/src/go-pkcs12 v0.6.0
 )
 
