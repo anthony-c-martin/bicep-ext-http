@@ -6,6 +6,9 @@ This repo has all the scaffolding needed to build and automate publishing of a m
 
 ## Usage
 
+> [!NOTE]
+> This extension implements the authenticated extension host contract introduced in Bicep 0.50, and requires Bicep 0.50 or later. Bicep passes ephemeral TLS identities to the extension over stdin on launch, and the extension serves gRPC over mutual TLS using them. Only Unix domain sockets (macOS & Linux) are currently supported.
+
 1. Download the [Samples folder](https://download-directory.github.io/?url=https%3A%2F%2Fgithub.com%2Fanthony-c-martin%2Fbicep-ext-http%2Ftree%2Fmain%2Fsamples), and unzip it.
 1. Open the unzipped Samples folder in VSCode, and select one of the `.bicepparam` files you wish to deploy.
 1. Launch the [Deploy Pane](https://github.com/Azure/bicep/blob/main/docs/experimental/deploy-ui.md) to run the deployment.

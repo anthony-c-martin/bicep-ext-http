@@ -14,6 +14,7 @@ import (
 	extension "bicep_local_providers/http/bicep.azure.com/protos/extension"
 
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials"
 )
 
 var (
@@ -33,12 +34,17 @@ func main() {
 		}
 	}
 
+	auth, err := readBootstrapWithTimeout(os.Stdin)
+	if err != nil {
+		log.Fatalf("failed to read authentication bootstrap: %v", err)
+	}
+
 	listener, err := net.Listen("unix", *socket)
 	if err != nil {
 		log.Fatalf("failed to listen: %v", err)
 	}
 
-	grpcServer := grpc.NewServer()
+	grpcServer := grpc.NewServer(grpc.Creds(credentials.NewTLS(auth.tlsConfig())))
 	extension.RegisterBicepExtensionServer(grpcServer, newServer())
 	grpcServer.Serve(listener)
 }

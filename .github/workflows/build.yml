@@ -26,6 +26,9 @@ jobs:
           go build -o ./build
           popd
 
+      - name: Test
+        run: go test -C src ./...
+
   publish-local:
     name: Publish Locally
     runs-on: ubuntu-latest
@@ -38,9 +41,11 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v7
   
-      - name: Intall Bicep
-        run: az bicep install --version v0.33.93
-        
+      - name: Setup Bicep
+        uses: anthony-c-martin/setup-bicep@v1
+        with:
+          root: samples
+
       - name: Publish Locally
         run: |
           bash scripts/publish.sh bicep-ext-http
