@@ -6,9 +6,11 @@ require (
 	github.com/Azure/bicep-types/src/bicep-types-go v0.0.0-20260705201505-07b8e7dcf482
 	google.golang.org/grpc v1.64.0
 	google.golang.org/protobuf v1.33.0
+	software.sslmate.com/src/go-pkcs12 v0.6.0
 )
 
 require (
+	golang.org/x/crypto v0.21.0 // indirect
 	golang.org/x/net v0.22.0 // indirect
 	golang.org/x/sys v0.18.0 // indirect
 	golang.org/x/text v0.14.0 // indirect
